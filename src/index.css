@@ -1,21 +1,26 @@
 :root {
-  --color-bg-primary: #0a0a0a;
-  --color-bg-secondary: #151515;
-  --color-bg-tertiary: #1a1a1a;
-  --color-text-primary: #e8e8e8;
-  --color-text-secondary: #a0a0a0;
-  --color-text-tertiary: #707070;
-  --color-accent: #c9a05f;
-  --color-accent-dim: #8a7242;
-  --color-border: #2a2a2a;
-  --color-border-light: #3a3a3a;
-  
-  --font-display: 'Cormorant Garamond', serif;
-  --font-body: 'Work Sans', sans-serif;
-  
-  --transition-fast: 0.2s ease;
-  --transition-medium: 0.4s ease;
-  --transition-slow: 0.6s ease;
+  --color-bg-primary: #000000;
+  --color-bg-secondary: #0d0d0d;
+  --color-bg-tertiary: #151515;
+  --color-text-primary: #f7f7f2;
+  --color-text-secondary: rgba(255, 255, 255, 0.72);
+  --color-text-tertiary: rgba(255, 255, 255, 0.48);
+  --color-accent: #d84e2c;
+  --color-accent-coral: #d84e2c;
+  --color-accent-mint: #d84e2c;
+  --color-accent-dim: #6c2716;
+  --color-accent-violet: #d84e2c;
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-border-light: rgba(255, 255, 255, 0.16);
+
+  --font-display: "Anton", Impact, sans-serif;
+  --font-body: "Josefin Sans", Inter, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --transition-fast: 120ms ease-out;
+  --transition-medium: 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
 }
 
 * {
@@ -24,9 +29,15 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  background: #000;
+}
+
 body {
+  min-width: 320px;
   font-family: var(--font-body);
-  background-color: var(--color-bg-primary);
+  background: #000;
   color: var(--color-text-primary);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -34,10 +45,17 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 1.2;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 a {
@@ -45,31 +63,40 @@ a {
   color: inherit;
 }
 
+button,
+input,
+textarea {
+  font: inherit;
+}
+
 button {
-  font-family: var(--font-body);
   cursor: pointer;
-  border: none;
-  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
 }
 
 ::selection {
-  background-color: var(--color-accent);
-  color: var(--color-bg-primary);
+  background: var(--color-accent);
+  color: #fff;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  display: none;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--color-bg-secondary);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-border-light);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent-dim);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

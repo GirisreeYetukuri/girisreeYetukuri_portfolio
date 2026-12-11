@@ -1,113 +1,90 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiGithub, FiLinkedin, FiMail, FiDownload } from 'react-icons/fi';
+import { FiArrowDown, FiDownload, FiMail } from 'react-icons/fi';
 import './Hero.css';
 
 const Hero = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' },
-    },
-  };
-
-  const handleDownloadResume = () => {
-    // This would link to your actual resume file
-    window.open('/Resume_Girisree_Yetukuri.pdf', '_blank');
+  const reveal = {
+    hidden: { opacity: 0, y: 22 },
+    visible: { opacity: 1, y: 0 },
   };
 
   return (
-    <section className="hero">
-      <div className="hero-background">
-        <div className="gradient-orb orb-1"></div>
-        <div className="gradient-orb orb-2"></div>
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-ambient" aria-hidden="true">
+        <span className="ambient-orb ambient-orb-primary" />
+        <span className="ambient-orb ambient-orb-coral" />
+        <span className="ambient-orb ambient-orb-violet" />
       </div>
 
       <motion.div
         className="hero-content container"
-        variants={containerVariants}
         initial="hidden"
         animate="visible"
+        transition={{ staggerChildren: 0.09, delayChildren: 0.12 }}
       >
-        <motion.div className="hero-greeting" variants={itemVariants}>
-          Hello, I'm
+        <motion.div className="hero-status" variants={reveal} transition={{ duration: 0.45 }}>
+          <span className="status-dot" aria-hidden="true" />
+          Building enterprise workflows at Freddie Mac
         </motion.div>
 
-        <motion.h1 className="hero-name" variants={itemVariants}>
-          Girisree Yetukuri
+        <motion.p className="hero-kicker" variants={reveal} transition={{ duration: 0.45 }}>
+          Hello, I'm
+        </motion.p>
+
+        <motion.h1 id="hero-title" className="hero-name" variants={reveal} transition={{ duration: 0.55 }}>
+          Girisree <span>Yetukuri.</span>
         </motion.h1>
 
-        <motion.p className="hero-title" variants={itemVariants}>
-          React Developer
+        <motion.p className="hero-title" variants={reveal} transition={{ duration: 0.55 }}>
+          UI/UX React Developer <span>•</span> Frontend Architect
         </motion.p>
 
-        <motion.p className="hero-description" variants={itemVariants}>
-        Crafting scalable, high-performance web applications with 6 years of experience in React and TypeScript. Specialized in building real-time dashboards, cross-platform solutions, and microfrontend architectures using modern frontend technologies. Experienced in designing reusable component systems, implementing accessible UI patterns, and optimizing performance through code splitting and efficient state management. Strong background in REST APIs, WebSockets, and Azure-based deployments with CI/CD pipelines. Passionate about delivering clean, maintainable solutions that balance user experience with technical excellence.
+        <motion.p className="hero-description" variants={reveal} transition={{ duration: 0.55 }}>
+          I design and build scalable React experiences—from scenario-driven financial workflows and dense data grids
+          to accessible healthcare platforms—with 6 years of experience across React, TypeScript, Figma, and microfrontends.
         </motion.p>
 
-        <motion.div className="hero-location" variants={itemVariants}>
-          <span>📍</span> Sterling, Virginia
+        <motion.div className="hero-proof" variants={reveal} transition={{ duration: 0.55 }}>
+          <div>
+            <strong>6+</strong>
+            <span>Years of frontend experience</span>
+          </div>
+          <div>
+            <strong>85%</strong>
+            <span>Test coverage at Freddie Mac</span>
+          </div>
+          <div>
+            <strong>5</strong>
+            <span>Companies across finance, healthcare & enterprise</span>
+          </div>
         </motion.div>
 
-        <motion.div className="hero-actions" variants={itemVariants}>
-          <button className="btn-primary" onClick={handleDownloadResume}>
-            <FiDownload />
+        <motion.div className="hero-actions" variants={reveal} transition={{ duration: 0.55 }}>
+          <a
+            className="btn-primary"
+            href="/Girisree_Yetukuri_Resume%20(1).pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FiDownload aria-hidden="true" />
             <span>Download Resume</span>
-          </button>
-          <button
-            className="btn-secondary"
-            onClick={() =>
-              document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })
-            }
-          >
-            Get in Touch
-          </button>
-        </motion.div>
-
-        <motion.div className="hero-social" variants={itemVariants}>
-          {/* <a
-            href="https://github.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <FiGithub />
-          </a> */}
-          {/* <a
-            href="https://linkedin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <FiLinkedin />
-          </a> */}
-          <a href="mailto:ygirisree@gmail.com" aria-label="Email">
-            <FiMail />
+          </a>
+          <a className="btn-secondary" href="#contact">
+            <FiMail aria-hidden="true" />
+            <span>Get in Touch</span>
           </a>
         </motion.div>
+
+        <motion.div className="hero-location" variants={reveal} transition={{ duration: 0.55 }}>
+          <span aria-hidden="true">●</span> Sterling, Virginia
+        </motion.div>
       </motion.div>
 
-      <motion.div
-        className="scroll-indicator"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-      >
-        <div className="scroll-line"></div>
-      </motion.div>
+      <a className="scroll-cue" href="#about" aria-label="Scroll to About section">
+        <span>Explore</span>
+        <FiArrowDown aria-hidden="true" />
+      </a>
     </section>
   );
 };

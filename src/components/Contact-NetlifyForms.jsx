@@ -82,8 +82,8 @@ const Contact = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <p className="section-subtitle">Get In Touch</p>
-          <h2 className="section-title">Let's Work Together</h2>
+          <p className="section-subtitle">05 / Contact</p>
+          <h2 className="section-title">Let’s build what matters.</h2>
           <div className="divider"></div>
         </motion.div>
 
@@ -103,15 +103,13 @@ const Contact = () => {
             <div className="contact-details">
               {contactInfo.map((info, index) => (
                 <div key={index} className="contact-item">
-                  <div className="contact-icon">{info.icon}</div>
-                  <div className="contact-text">
-                    <div className="contact-label">{info.label}</div>
+                  <div className="contact-icon" aria-hidden="true">{info.icon}</div>
+                  <div>
+                    <p className="contact-label">{info.label}</p>
                     {info.href ? (
-                      <a href={info.href} className="contact-value">
-                        {info.value}
-                      </a>
+                      <a href={info.href} className="contact-value">{info.value}</a>
                     ) : (
-                      <div className="contact-value">{info.value}</div>
+                      <p className="contact-value">{info.value}</p>
                     )}
                   </div>
                 </div>
@@ -135,50 +133,58 @@ const Contact = () => {
             <input type="hidden" name="form-name" value="contact" />
             
             {/* Honeypot field for spam protection */}
-            <p style={{ display: 'none' }}>
+            <p className="honeypot">
               <label>
-                Don't fill this out if you're human: <input name="bot-field" />
+                Don’t fill this out if you're human:
+                <input name="bot-field" />
               </label>
             </p>
 
             {submitStatus === 'success' && (
-              <div className="alert alert-success">
-                ✓ Message sent successfully! I'll get back to you soon.
+              <div className="alert alert-success" role="status">
+                Message sent successfully. I’ll get back to you soon.
               </div>
             )}
-            
+
             {submitStatus === 'error' && (
-              <div className="alert alert-error">
-                ✗ Failed to send message. Please try again or email me directly at ygirisree@gmail.com
+              <div className="alert alert-error" role="alert">
+                The message could not be sent. Please try again or email ygirisree@gmail.com.
               </div>
             )}
 
-            <div className="form-group">
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-              />
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="contact-name">Name</label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  placeholder="Your Name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                />
+              </div>
+              <div className="form-group">
+                <label htmlFor="contact-email">Email</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  placeholder="Your Email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                />
+              </div>
             </div>
 
             <div className="form-group">
+              <label htmlFor="contact-subject">Subject</label>
               <input
-                type="email"
-                name="email"
-                placeholder="Your Email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-              />
-            </div>
-
-            <div className="form-group">
-              <input
+                id="contact-subject"
                 type="text"
                 name="subject"
                 placeholder="Subject"
@@ -190,7 +196,9 @@ const Contact = () => {
             </div>
 
             <div className="form-group">
+              <label htmlFor="contact-message">Message</label>
               <textarea
+                id="contact-message"
                 name="message"
                 placeholder="Your Message"
                 rows="6"
@@ -204,12 +212,11 @@ const Contact = () => {
             <motion.button
               type="submit"
               className="submit-btn"
-              whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
               whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
               disabled={isSubmitting}
             >
-              <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
-              <FiSend />
+              <span>{isSubmitting ? 'Sending…' : 'Send Message'}</span>
+              <FiSend aria-hidden="true" />
             </motion.button>
           </motion.form>
         </div>

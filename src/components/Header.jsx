@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import './Header.css';
 
 const Header = ({ scrolled }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   const navItems = ['About', 'Experience', 'Skills', 'Education', 'Contact'];
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, []);
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id.toLowerCase());
@@ -18,46 +25,59 @@ const Header = ({ scrolled }) => {
   return (
     <motion.header
       className={`header ${scrolled ? 'scrolled' : ''}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="header-container">
-        <motion.div
-          className="logo"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.2 }}
-        >
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            GY
-          </button>
-        </motion.div>
-
-        <nav className={`nav ${isMenuOpen ? 'open' : ''}`}>
-          {navItems.map((item, index) => (
-            <motion.button
-              key={item}
-              className="nav-item"
-              onClick={() => scrollToSection(item)}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-              whileHover={{ color: 'var(--color-accent)' }}
-            >
-              {item}
-            </motion.button>
-          ))}
-        </nav>
-
         <button
-          className={`menu-toggle ${isMenuOpen ? 'open' : ''}`}
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label="Toggle menu"
+          className="logo"
+          type="button"
+          aria-label="Return to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          GY<span>.</span>
         </button>
+
+        <div className="header-actions">
+          <nav
+            id="primary-navigation"
+            className={`nav ${isMenuOpen ? 'open' : ''}`}
+            aria-label="Primary navigation"
+          >
+            {navItems.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className="nav-item"
+                onClick={() => scrollToSection(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            className="availability"
+            onClick={() => scrollToSection('Contact')}
+          >
+            <span aria-hidden="true" />
+            Let’s talk
+          </button>
+
+          <button
+            type="button"
+            className={`menu-toggle ${isMenuOpen ? 'open' : ''}`}
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="primary-navigation"
+          >
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </motion.header>
   );

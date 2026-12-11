@@ -1,77 +1,72 @@
 .education {
-  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
 }
 
 .education-card {
+  max-width: 820px;
   display: flex;
-  align-items: start;
-  gap: 2rem;
-  background: var(--color-bg-secondary);
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0;
+  padding: 1.5rem;
   border: 1px solid var(--color-border);
-  border-radius: 2px;
-  padding: 3rem;
-  margin-top: 3rem;
-  transition: all var(--transition-medium);
-  max-width: 700px;
-}
-
-.education-card:hover {
-  border-color: var(--color-accent-dim);
-  transform: translateY(-5px);
+  border-radius: 18px;
+  background: #0d0d0d;
+  box-shadow: none;
 }
 
 .education-icon {
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-bg-tertiary);
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+  display: grid;
+  place-items: center;
   border: 1px solid var(--color-border);
-  border-radius: 2px;
-  flex-shrink: 0;
-}
-
-.education-icon svg {
-  font-size: 2rem;
+  border-radius: 16px;
+  background: #151515;
   color: var(--color-accent);
 }
 
-.education-degree {
-  font-size: 1.5rem;
-  font-weight: 400;
-  color: var(--color-text-primary);
-  margin-bottom: 0.75rem;
+.education-icon svg {
+  width: 28px;
+  height: 28px;
 }
 
-.education-school {
-  font-size: 1.1rem;
+.education-kicker {
+  margin-bottom: 0.45rem;
+  color: var(--color-accent-mint);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.education-degree {
+  margin-bottom: 0.55rem;
+  color: var(--color-text-primary);
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+}
+
+.education-school,
+.education-location {
   color: var(--color-text-secondary);
-  margin-bottom: 0.5rem;
+  font-size: 0.88rem;
 }
 
 .education-location {
-  font-size: 0.95rem;
+  margin-top: 0.15rem;
   color: var(--color-text-tertiary);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 520px) {
   .education-card {
-    flex-direction: column;
-    padding: 2rem;
-    gap: 1.5rem;
+    align-items: flex-start;
   }
 
   .education-icon {
-    width: 60px;
-    height: 60px;
-  }
-
-  .education-icon svg {
-    font-size: 1.5rem;
-  }
-
-  .education-degree {
-    font-size: 1.25rem;
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
   }
 }

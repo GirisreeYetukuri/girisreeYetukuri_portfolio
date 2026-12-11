@@ -8,32 +8,33 @@ const Education = () => {
     <section className="education section" id="education">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          className="section-heading"
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.35 }}
+          transition={{ duration: 0.5 }}
         >
-          <p className="section-subtitle">Academic Background</p>
-          <h2 className="section-title">Education</h2>
-          <div className="divider"></div>
+          <p className="section-subtitle">04 / Education</p>
+          <h2 className="section-title">Academic foundation.</h2>
         </motion.div>
 
-        <motion.div
+        <motion.article
           className="education-card"
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.48 }}
         >
-          <div className="education-icon">
+          <div className="education-icon" aria-hidden="true">
             <FiAward />
           </div>
           <div className="education-content">
+            <p className="education-kicker">Master's degree</p>
             <h3 className="education-degree">Master of Science in Computer Science</h3>
-            <div className="education-school">Rowan University</div>
-            <div className="education-location">Glassboro, New Jersey</div>
+            <p className="education-school">Rowan University</p>
+            <p className="education-location">Glassboro, New Jersey</p>
           </div>
-        </motion.div>
+        </motion.article>
       </div>
     </section>
   );

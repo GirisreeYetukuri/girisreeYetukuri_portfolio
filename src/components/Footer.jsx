@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiGithub, FiLinkedin, FiMail, FiHeart } from 'react-icons/fi';
+import { FiMail } from 'react-icons/fi';
 import './Footer.css';
 
 const Footer = () => {
@@ -9,53 +9,40 @@ const Footer = () => {
     <footer className="footer">
       <div className="container">
         <div className="footer-content">
-          <div className="footer-brand">
-            <div className="footer-logo">GY</div>
+          <div>
+            <p className="footer-logo">
+              GY<span>.</span>
+            </p>
             <p className="footer-tagline">
-              Crafting digital experiences with precision and passion
+              Frontend engineering with clarity, accessibility, and care.
             </p>
           </div>
 
-          <div className="footer-links">
+          <nav className="footer-links" aria-label="Footer navigation">
             <div className="footer-section">
-              <h4>Quick Links</h4>
+              <h2>Explore</h2>
               <a href="#about">About</a>
               <a href="#experience">Experience</a>
               <a href="#skills">Skills</a>
+            </div>
+            <div className="footer-section">
+              <h2>Connect</h2>
+              <a href="mailto:ygirisree@gmail.com">Email</a>
+              <a href="#education">Education</a>
               <a href="#contact">Contact</a>
             </div>
-
-            <div className="footer-section">
-              <h4>Connect</h4>
-              {/* <a href="https://github.com" target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a> */}
-              {/* <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a> */}
-              <a href="mailto:ygirisree@gmail.com">Email</a>
-            </div>
-          </div>
+          </nav>
         </div>
 
         <div className="footer-bottom">
-          <div className="footer-social">
-            {/* <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <FiGithub />
-            </a> */}
-            {/* <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <FiLinkedin />
-            </a> */}
-            <a href="mailto:ygirisree@gmail.com" aria-label="Email">
-              <FiMail />
-            </a>
-          </div>
-
-          <div className="footer-copyright">
-            <p>
-              © {currentYear} Girisree Yetukuri.
-            </p>
-          </div>
+          <p>© {currentYear} Girisree Yetukuri</p>
+          <a
+            className="footer-email"
+            href="mailto:ygirisree@gmail.com"
+            aria-label="Email Girisree Yetukuri"
+          >
+            <FiMail aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>
